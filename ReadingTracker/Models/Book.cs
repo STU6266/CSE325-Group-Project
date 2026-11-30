@@ -8,10 +8,12 @@ public class Book
 
     [Required]
     [StringLength(200)]
+    [RegularExpression(@".*\S.*", ErrorMessage = "Title cannot contain only spaces.")]
     public string Title { get; set; } = string.Empty;
 
     [Required]
     [StringLength(120)]
+    [RegularExpression(@".*\S.*", ErrorMessage = "Author cannot contain only spaces.")]
     public string Author { get; set; } = string.Empty;
 
     public ReadingStatus Status { get; set; }
