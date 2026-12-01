@@ -11,13 +11,13 @@
 
     <div class="mb-3">
         <label for="bookTitle" class="form-label">Title *</label>
-                <InputText id="bookTitle" class="form-control" @bind-Value="Model.Title" @bind-Value:event="oninput" />
+        <InputText id="bookTitle" class="form-control" @bind-Value="Model.Title" />
         <ValidationMessage For="() => Model.Title" class="text-danger" />
     </div>
 
     <div class="mb-3">
         <label for="bookAuthor" class="form-label">Author *</label>
-                <InputText id="bookAuthor" class="form-control" @bind-Value="Model.Author" @bind-Value:event="oninput" />
+        <InputText id="bookAuthor" class="form-control" @bind-Value="Model.Author" />
         <ValidationMessage For="() => Model.Author" class="text-danger" />
     </div>
 
