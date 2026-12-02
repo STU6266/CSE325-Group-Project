@@ -1,13 +1,14 @@
 # Reading Tracker
 
-CSE 325 – Group Project
-BYU-Idaho – .NET Software Development
+CSE 325 Group Project, BYU-Idaho, .NET Software Development
 
 ## About the Project
 
-Reading Tracker is a web application that helps users organize their books.
+Reading Tracker is a .NET 10 Blazor web app that helps readers manage a private book list. Each signed-in user can create an account, add books, change their reading status (Want to Read, Reading or Finished), and edit, delete and filter their own list.
 
-Users will be able to create an account, add books, change their reading status, and manage their personal reading list.
+**Live demo:** https://cse325-group-project-production.up.railway.app/
+**Source code:** https://github.com/STU6266/CSE325-Group-Project
+**Trello board:** https://trello.com/b/4c2CXOhC/cse-325-reading-tracker
 
 ## Team Members
 
@@ -15,36 +16,40 @@ Users will be able to create an account, add books, change their reading status,
 - David Esumei
 - Wadzanai Murombedzi
 
+## Features
+
+- Register, log in and log out with ASP.NET Core Identity.
+- Add, view, edit and delete books with a title, author and reading status.
+- Filter your list by reading status.
+- Each account sees and changes only its own books.
+- Validation: title and author are required (up to 200 and 120 characters), and whitespace alone is rejected.
+- Responsive layout for phone, tablet and desktop, with keyboard-friendly forms and links.
+- Data is stored in SQLite and kept across restarts and redeployments on Railway.
+
 ## Technology
 
 - C# and .NET 10
-- ASP.NET Core Blazor Web App
-- Interactive Server
+- ASP.NET Core Blazor Web App (Interactive Server) and Bootstrap
 - ASP.NET Core Identity
-- Entity Framework Core
-- SQLite
+- Entity Framework Core and SQLite
+- Docker and Railway (persistent volume at `/data`)
 - GitHub and Trello
 
-## Project Status (November 14, 2026)
+## Project Status (December 2, 2026)
 
 Implemented and merged into `main`:
-- .NET 10 Blazor starter with ASP.NET Core Identity (local registration, email
-  confirmation, login and logout verified).
+- .NET 10 Blazor app with ASP.NET Core Identity (registration, login and logout).
 - Book model, ReadingStatus enum and IBookService interface.
-- EF Core SQLite Books migration and persistent BookService with server-side
-  owner checks (15 isolated CRUD/security tests passed).
-- Development-only MockBookService with sample books.
-- Docker image and Railway deployment: production startup succeeded; SQLite
-  migration history persisted across a Railway redeploy.
-- Architecture, API, deployment and proposed UI planning documentation.
+- EF Core SQLite migration and persistent BookService with server-side owner checks.
+- Optional development-only MockBookService with sample books.
+- Navigation, layout, Home page, My Books page with status filter, and Add, Edit and Delete pages.
+- Reusable ReadingStatusBadge and StatusFilter components.
+- Docker image and Railway deployment with a persistent volume.
+- Architecture, interface, deployment, UI planning and user documentation.
 
-Still being developed or reviewed:
-- David's navigation, My Books page and Add/Edit/Delete forms.
-- Wadzanai's status/filter components and responsive checks.
-- UI wireframe/team review and full end-to-end browser tests with two accounts.
-- Production email sender, trusted HTTPS proxy settings and Data Protection
-  keyring encryption before public registration.
-- Final cloud app with the book workflow and demo.
+Remaining:
+- Final demo video and team sign-off.
+- Before any public production use: email delivery, trusted proxy settings and Data Protection key encryption (see Deployment).
 
 ## How to Run the Project
 
@@ -89,67 +94,60 @@ dotnet ef database update
 dotnet run --launch-profile http
 ```
 
-Open this address in your browser:
+Open http://localhost:5261, register an account and log in. Local registration shows a confirmation link on the registration confirmation page, because no email is sent.
 
-http://localhost:5261
+Development uses the real BookService by default. To use temporary sample books instead, set `UseMockBookService=true` (in PowerShell: `$env:UseMockBookService="true"`).
 
-You can create an account and log in.
+Note: these setup steps still need to be checked on a fresh clone.
 
-Note: These setup steps still need to be checked on a fresh clone. Development uses the real BookService by default. Set `UseMockBookService=true` to use temporary sample books.
+## Team Responsibilities and Contributions
 
-## Team Responsibilities
+### Planned roles
 
-### Steven – Backend
-- Authentication
-- Book model and services
-- Database
-- Security
-- Deployment
+- **Steven, backend:** authentication, Book model and services, database, security, deployment.
+- **David, frontend:** navigation and layout, book list, add, edit and delete forms, frontend integration.
+- **Wadzanai, components and design:** reading status components, status filters, responsive design, documentation and testing.
 
-### David – Frontend
-- Navigation and layout
-- Book list
-- Add, edit, and delete forms
-- Frontend integration
+### What each member did
 
-### Wadzanai – Components and Design
-- Reading status components
-- Status filters
-- Responsive design
-- Documentation and testing
+- **Steven Kemendics:** backend, authentication, the Book model and BookService with owner checks, the SQLite database, Railway deployment, security testing, and the reading status badge and filter components.
+- **David Esumei:** navigation and layout, the Home page, My Books, the Add, Edit and Delete pages, end-to-end and accessibility testing, and documentation.
+- **Wadzanai Murombedzi:** originally assigned the reading status and filter components and responsive design. Steven implemented the badge and filter components in the end. Wadzanai merged that pull request into `main`, cleaned up formatting on the Forgot Password page, and presents the Reading Status and Filtering part of the demo video.
+
+## Deployment
+
+The app runs on Railway from the `main` branch using the root Dockerfile. SQLite data and Data Protection keys are stored on a persistent volume at `/data`.
+
+**Course demo limitations:** registration on the live site is configured for disposable demo accounts without email verification, and password-reset emails are not sent. Please use fake accounts and no personal data. A real production service would also need trusted proxy settings, email delivery and key backups.
+
+## Testing
+
+- Backend: 25 automated tests passed (CRUD and owner checks).
+- Live site, end to end (December 2, 2026): registration, login and logout, add, edit, delete, status changes, filters, validation, two-account isolation, direct URL access to another user's book, and persistence all passed.
+- Security: another account cannot see, edit or delete a user's books by URL ("Book not found"). A forged raw request with a tampered UserId was not tested.
+- Accessibility (Lighthouse): 100 on My Books, Add Book and Login, in both mobile and desktop emulation. An early run found identical "Edit" links, which now have unique accessible names.
+- Responsive and keyboard testing on phone, laptop and browser device mode passed.
+- Bugs found and fixed during testing: a crash while typing in the Add and Edit forms on the live site (fixed by a hotfix) and the accessible link names.
 
 ## GitHub Workflow and File Ownership
 
 1. Run `git switch main && git pull --ff-only origin main`.
-2. Start a branch such as `feature/david-books-page` or
-   `feature/wadzanai-status-filter`.
+2. Start a branch such as `feature/david-books-page` or `feature/wadzanai-status-filter`.
 3. Edit only the files in your responsibility area; coordinate shared changes.
 4. Run `dotnet build ReadingTracker/ReadingTracker.csproj` from the repo root.
 5. Commit, push, open a pull request targeting `main`, and review before merge.
 6. After merge, teammates pull `main` again. Avoid direct commits to `main`.
 
-**Ownership:** Steven owns `Models/`, `Services/`, `Data/`, Identity
-integration, `Program.cs` and deployment. David owns book pages, forms and
-main navigation/layout. Wadzanai owns standalone status/filter components,
-design guidance and responsive testing. Shared interfaces must be discussed
-before changing them. Do not edit a teammate's Razor files without agreement.
+**Ownership:** Steven owns `Models/`, `Services/`, `Data/`, Identity integration, `Program.cs` and deployment. David owns book pages, forms and main navigation and layout. Wadzanai owns standalone status and filter components, design guidance and responsive testing. Shared interfaces must be discussed before changing them. Do not edit a teammate's Razor files without agreement.
 
-**Still to confirm for RT-04:** David and Wadzanai must verify repository
-access, their own feature branches and agreement with these rules.
-
-Never commit SQLite DBs, passwords, tokens, API keys or secret files.
+Never commit SQLite databases, passwords, tokens, API keys or secret files.
 
 ## Project Documentation
 
 - [Architecture](docs/architecture.md)
 - [Book interface contract](docs/book-contract.md)
 - [Frontend development guide](docs/frontend-start.md)
-- [Page wireframes (for David's review)](docs/ui-planning.md)
-- [UI style guide (team baseline)](docs/ui-style-guide.md)
-- [Railway deployment and security notes](docs/deployment.md)
-
-## Project Goal
-
-We plan to finish development, testing, and the final demo video by the end of Week 6.
-
-Week 7 will be used as extra time if needed.
+- [UI page plan](docs/ui-planning.md)
+- [UI style guide](docs/ui-style-guide.md)
+- [Deployment and security notes](docs/deployment.md)
+- [User guide](docs/user-guide.md)
