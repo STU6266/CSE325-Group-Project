@@ -64,8 +64,8 @@
                                     <ReadingStatusBadge Status="@book.Status" />
                                 </p>
                                 <div class="d-flex flex-wrap gap-2">
-                                    <a class="btn btn-outline-primary" href="@($"books/edit/{book.Id}")">Edit</a>
-                                    <a class="btn btn-outline-danger" href="@($"books/delete/{book.Id}")">Delete</a>
+                                    <a class="btn btn-outline-primary" href="@($"books/edit/{book.Id}")" aria-label="@($"Edit {book.Title}")">Edit</a>
+                                    <a class="btn btn-outline-danger" href="@($"books/delete/{book.Id}")" aria-label="@($"Delete {book.Title}")">Delete</a>
                                 </div>
                             </div>
                         </div>
