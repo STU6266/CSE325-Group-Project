@@ -7,6 +7,7 @@
 @inject IBookService BookService
 @inject NavigationManager Navigation
 
+@* Add Book page: shows an empty form and saves the new book through IBookService. Signed-in users only. *@
 <PageTitle>Add Book</PageTitle>
 
 <div class="container">
@@ -27,6 +28,7 @@
     private bool isSaving;
     private string? errorMessage;
 
+    // Saves the book. On success, go back to My Books with a confirmation; on failure, show an error and re-enable the button.
     private async Task SaveAsync()
     {
         isSaving = true;

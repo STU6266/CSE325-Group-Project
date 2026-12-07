@@ -1,6 +1,9 @@
 @using ReadingTracker.Models
 
+@* Shared form for Add and Edit. The parent page passes in the book, the button text and the save action. There is no UserId field, because the server sets the owner. *@
 <EditForm Model="Model" OnValidSubmit="HandleValidSubmit">
+    
+        @* Validation rules come from the Book model: Title is required (max 200), Author is required (max 120). *@
     <DataAnnotationsValidator />
     <ValidationSummary class="text-danger" />
 
@@ -40,6 +43,7 @@
 </EditForm>
 
 @code {
+        // Values supplied by the parent page (AddBook or EditBook).
     [Parameter, EditorRequired] public Book Model { get; set; } = default!;
     [Parameter] public string SubmitText { get; set; } = "Save";
     [Parameter] public bool IsSaving { get; set; }

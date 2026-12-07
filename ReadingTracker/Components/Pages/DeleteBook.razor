@@ -6,6 +6,8 @@
 @inject IBookService BookService
 @inject NavigationManager Navigation
 
+@* Delete confirmation page: shows the book and deletes it only after the user confirms. Cancel leaves the book unchanged. *@
+
 <PageTitle>Delete Book</PageTitle>
 
 <div class="container">
@@ -74,6 +76,7 @@
         }
     }
 
+    // Deletes the book after confirmation. The service checks ownership on the server.
     private async Task DeleteAsync()
     {
         isDeleting = true;

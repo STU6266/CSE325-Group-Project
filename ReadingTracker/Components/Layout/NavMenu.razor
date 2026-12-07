@@ -2,6 +2,8 @@
 
 @inject NavigationManager NavigationManager
 
+
+@* Main menu. Signed-out users see Home, Register and Login; signed-in users see Home, My Books, Profile and Logout. *@
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="">Reading Tracker</a>
@@ -17,7 +19,7 @@
                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
             </NavLink>
         </div>
-
+                @* AuthorizeView switches the links based on sign-in state. The Logout form includes an antiforgery token. *@
         <AuthorizeView>
             <Authorized>
                 <div class="nav-item px-3">
