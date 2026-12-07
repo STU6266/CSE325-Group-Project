@@ -7,6 +7,8 @@
 @inject IBookService BookService
 @inject NavigationManager Navigation
 
+@* Edit Book page: loads one of the user's books by ID and saves changes. An unknown ID, or another user's book, shows "Book not found". *@
+
 <PageTitle>Edit Book</PageTitle>
 
 <div class="container">
@@ -49,6 +51,7 @@
     private bool isSaving;
     private string? errorMessage;
 
+    // Loads the book for the ID in the address. The service returns null if it does not exist or belongs to another user.
     protected override async Task OnParametersSetAsync()
     {
         loading = true;
@@ -78,6 +81,7 @@
         }
     }
 
+    // Saves the changes. If the service returns false, the book was not found, so show a message instead of leaving the page.
     private async Task SaveAsync()
     {
         if (book is null) return;

@@ -6,6 +6,8 @@
 @attribute [Authorize]
 @inject IBookService BookService
 
+@* My Books page: lists the signed-in user's books with a status filter and Edit/Delete actions. Only signed-in users can open it ([Authorize]). *@
+
 <PageTitle>My Books</PageTitle>
 
 <div class="container">
@@ -19,6 +21,7 @@
         <div class="alert alert-success" role="status">@MessageText</div>
     }
 
+    @* The page shows one of four states: load error, loading, empty list, or the list of books. *@
     @if (loadFailed)
     {
         <div class="alert alert-danger" role="alert">
@@ -55,6 +58,7 @@
             <div class="row g-3">
                 @foreach (var book in FilteredBooks)
                 {
+                        @* One card per book. Edit and Delete have an aria-label so screen readers know which book each link is for. *@
                     <div class="col-12 col-md-6">
                         <div class="card h-100">
                             <div class="card-body p-3">
@@ -77,6 +81,7 @@
 </div>
 
 @code {
+    // Reads ?message=added, updated or deleted from the address to show a confirmation after Add, Edit or Delete.
     [SupplyParameterFromQuery(Name = "message")]
     public string? Message { get; set; }
 
@@ -97,6 +102,7 @@
         await LoadBooksAsync();
     }
 
+    // Loads the current user's books through IBookService and shows an error message if loading fails.
     private async Task LoadBooksAsync()
     {
         try
@@ -111,6 +117,7 @@
         }
     }
 
+    // Applies the selected status filter. "All" is a page option, not a ReadingStatus value.
     private IEnumerable<Book> FilteredBooks => filter switch
     {
         "WantToRead" => books!.Where(b => b.Status == ReadingStatus.WantToRead),
