@@ -18,6 +18,7 @@
     [Parameter]
     public EventCallback<string> ValueChanged { get; set; }
 
+    // Tell the parent page which filter was selected; the page filters the list.
     private Task OnFilterChanged(ChangeEventArgs e)
     {
         var selected = e.Value?.ToString() ?? "All";

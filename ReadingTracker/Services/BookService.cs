@@ -10,6 +10,7 @@ public class BookService(
     IDbContextFactory<ApplicationDbContext> dbFactory,
     AuthenticationStateProvider authProvider) : IBookService
 {
+    // Use the signed-in identity from the server, not a user ID supplied by the form.
     private async Task<string> GetUserIdAsync()
     {
         var state = await authProvider.GetAuthenticationStateAsync();
@@ -24,6 +25,7 @@ public class BookService(
         return userId;
     }
 
+    // Validate on the server even when the Blazor form already checks input.
     private static void Validate(Book book)
     {
         if (string.IsNullOrWhiteSpace(book.Title) ||
@@ -43,6 +45,7 @@ public class BookService(
         var userId = await GetUserIdAsync();
         await using var db = await dbFactory.CreateDbContextAsync();
 
+        // Restrict the list to books owned by the current account.
         return await db.Books.AsNoTracking()
             .Where(b => b.UserId == userId)
             .OrderBy(b => b.Title)
@@ -54,6 +57,7 @@ public class BookService(
         var userId = await GetUserIdAsync();
         await using var db = await dbFactory.CreateDbContextAsync();
 
+        // An unknown ID and another user's ID both return no book.
         return await db.Books.AsNoTracking()
             .FirstOrDefaultAsync(b =>
                 b.Id == id && b.UserId == userId);
@@ -66,6 +70,7 @@ public class BookService(
 
         await using var db = await dbFactory.CreateDbContextAsync();
 
+        // Assign ownership from authentication, ignoring any UserId on the input book.
         var added = new Book
         {
             Title = book.Title.Trim(),
@@ -86,6 +91,7 @@ public class BookService(
 
         await using var db = await dbFactory.CreateDbContextAsync();
 
+        // Update only the book that belongs to the signed-in user.
         var existing = await db.Books.FirstOrDefaultAsync(b =>
             b.Id == book.Id && b.UserId == userId);
 

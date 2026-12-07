@@ -6,6 +6,7 @@
     [Parameter, EditorRequired]
     public ReadingStatus Status { get; set; }
 
+    // Always display the status as text so color is not the only indicator.
     private string StatusLabel => Status switch
     {
         ReadingStatus.WantToRead => "Want to Read",
