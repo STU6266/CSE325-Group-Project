@@ -7,9 +7,9 @@ CSE 325 Group Project, BYU-Idaho, .NET Software Development
 Reading Tracker is a .NET 10 Blazor web app that helps readers manage a private book list. Each signed-in user can create an account, add books, change their reading status (Want to Read, Reading or Finished), and edit, delete and filter their own list.
 
 **Live demo:** https://cse325-group-project-production.up.railway.app/
+**Demo video:** https://youtu.be/fZkZahg8tBA
 **Source code:** https://github.com/STU6266/CSE325-Group-Project
 **Trello board:** https://trello.com/b/4c2CXOhC/cse-325-reading-tracker
-
 ## Team Members
 
 - Steven Kemendics
@@ -35,7 +35,7 @@ Reading Tracker is a .NET 10 Blazor web app that helps readers manage a private 
 - Docker and Railway (persistent volume at `/data`)
 - GitHub and Trello
 
-## Project Status (December 2, 2026)
+## Project Status (December 7, 2026)
 
 Implemented and merged into `main`:
 - .NET 10 Blazor app with ASP.NET Core Identity (registration, login and logout).
@@ -47,8 +47,8 @@ Implemented and merged into `main`:
 - Docker image and Railway deployment with a persistent volume.
 - Architecture, interface, deployment, UI planning and user documentation.
 
-Remaining:
-- Final demo video and team sign-off.
+Final status:
+- All planned features are implemented, tested and deployed, and the demo video is published (see the link above).
 - Before any public production use: email delivery, trusted proxy settings and Data Protection key encryption (see Deployment).
 
 ## How to Run the Project
@@ -98,8 +98,6 @@ Open http://localhost:5261, register an account and log in. Local registration s
 
 Development uses the real BookService by default. To use temporary sample books instead, set `UseMockBookService=true` (in PowerShell: `$env:UseMockBookService="true"`).
 
-Note: these setup steps still need to be checked on a fresh clone.
-
 ## Team Responsibilities and Contributions
 
 ### Planned roles
@@ -128,6 +126,7 @@ The app runs on Railway from the `main` branch using the root Dockerfile. SQLite
 - Accessibility (Lighthouse): 100 on My Books, Add Book and Login, in both mobile and desktop emulation. An early run found identical "Edit" links, which now have unique accessible names.
 - Responsive and keyboard testing on phone, laptop and browser device mode passed.
 - Bugs found and fixed during testing: a crash while typing in the Add and Edit forms on the live site (fixed by a hotfix) and the accessible link names.
+- Setup steps in this README were tested on a fresh clone.
 
 ## GitHub Workflow and File Ownership
 
